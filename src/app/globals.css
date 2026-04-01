@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --background: #090711;
+  --foreground: #f6f3ff;
+  --surface: rgba(10, 10, 24, 0.78);
+  --surface-strong: rgba(17, 16, 37, 0.96);
+  --line: rgba(165, 117, 255, 0.28);
+  --glow: rgba(138, 92, 255, 0.55);
+  --accent: #b58cff;
+  --accent-strong: #7b5cff;
+  --mint: #74f2ce;
+  --gold: #ffd580;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-noto-sans-sc);
+  --font-mono: var(--font-space-grotesk);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-noto-sans-sc), sans-serif;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(123, 92, 255, 0.28), transparent 22%),
+    radial-gradient(circle at 85% 18%, rgba(116, 242, 206, 0.12), transparent 20%),
+    radial-gradient(circle at 50% 80%, rgba(181, 140, 255, 0.16), transparent 30%),
+    linear-gradient(180deg, #0d0a18 0%, #090711 58%, #07060e 100%);
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(181, 140, 255, 0.35);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 0 0 1px rgba(192, 156, 255, 0.08) inset,
+    0 18px 70px rgba(11, 7, 24, 0.45),
+    0 0 38px rgba(123, 92, 255, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.glow-frame {
+  border: 1px solid rgba(183, 144, 255, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(213, 190, 255, 0.06) inset,
+    0 0 18px rgba(123, 92, 255, 0.28),
+    0 0 42px rgba(123, 92, 255, 0.18);
+}

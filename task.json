@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "project": "AI 漫剧生成系统",
+    "updatedAt": "2026-04-01T13:22:00.000Z",
+    "selectionRule": "优先选择 high 优先级且尚未完成的任务；验证通过后再把 passes 更新为 true。"
+  },
+  "tasks": [
+    {
+      "id": "ui-landing-workbench",
+      "priority": "high",
+      "category": "frontend",
+      "title": "首页工作台输入表单",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "npm run browser:test"
+      ],
+      "notes": "验证首页字段完整、可编辑且生成按钮可用。"
+    },
+    {
+      "id": "ui-architecture-overview",
+      "priority": "medium",
+      "category": "frontend",
+      "title": "首页系统架构图",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "npm run browser:test"
+      ],
+      "notes": "验证 4 个架构分区和节点展示正确。"
+    },
+    {
+      "id": "api-health-route",
+      "priority": "high",
+      "category": "backend",
+      "title": "健康检查接口",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Smoke"
+      ],
+      "notes": "验证 GET /api/health 返回 ok、providerState 和 architectureState。"
+    },
+    {
+      "id": "api-pipeline-validation",
+      "priority": "high",
+      "category": "backend",
+      "title": "pipeline 输入校验",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Smoke"
+      ],
+      "notes": "验证非法请求返回 HTTP 400。"
+    },
+    {
+      "id": "api-pipeline-success",
+      "priority": "high",
+      "category": "backend",
+      "title": "pipeline 成功响应",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Smoke"
+      ],
+      "notes": "验证返回项目标题、角色卡、镜头卡和 provider 状态。"
+    },
+    {
+      "id": "service-character-deck",
+      "priority": "medium",
+      "category": "service",
+      "title": "角色卡生成",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Smoke"
+      ],
+      "notes": "验证至少返回 3 个关键角色。"
+    },
+    {
+      "id": "service-scene-plan",
+      "priority": "high",
+      "category": "service",
+      "title": "分镜与提示词生成",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Smoke"
+      ],
+      "notes": "验证镜头数量在 4 到 6 之间，并包含 summary、narration、imagePrompt、videoPrompt。"
+    },
+    {
+      "id": "ui-result-render",
+      "priority": "high",
+      "category": "frontend",
+      "title": "前端结果渲染",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "npm run browser:test"
+      ],
+      "notes": "验证生成后展示项目概要、拓扑、角色卡和镜头卡。"
+    },
+    {
+      "id": "config-provider-state",
+      "priority": "medium",
+      "category": "config",
+      "title": "provider 状态识别",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Smoke"
+      ],
+      "notes": "验证未配置密钥时回退到 mock 或 local mock。"
+    },
+    {
+      "id": "harness-flow",
+      "priority": "high",
+      "category": "harness",
+      "title": "初始化、选任务、验证、记录进度闭环",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "npm run task:next",
+        "npm run verify",
+        "npm run progress:log -- \"...\""
+      ],
+      "notes": "对应图中的 init、task.json、progress.txt、全部通过判断与记录流程。"
+    },
+    {
+      "id": "automation-project-store",
+      "priority": "high",
+      "category": "automation",
+      "title": "本地项目持久化",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Smoke"
+      ],
+      "notes": "验证项目输入、自动化状态、日志和结果已落盘。"
+    },
+    {
+      "id": "automation-project-api",
+      "priority": "high",
+      "category": "automation",
+      "title": "项目与 jobs API",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Smoke"
+      ],
+      "notes": "验证 /api/projects、/api/projects/:id、/api/projects/:id/jobs。"
+    },
+    {
+      "id": "automation-stage-progress",
+      "priority": "high",
+      "category": "automation",
+      "title": "自动化阶段推进",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Smoke",
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Browser"
+      ],
+      "notes": "验证项目从 running 逐步推进到 completed。"
+    },
+    {
+      "id": "ui-project-history",
+      "priority": "high",
+      "category": "frontend",
+      "title": "前端项目历史与状态列表",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Browser"
+      ],
+      "notes": "验证历史列表、进度条和当前阶段展示。"
+    },
+    {
+      "id": "ui-automation-monitor",
+      "priority": "high",
+      "category": "frontend",
+      "title": "前端自动化阶段监控面板",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Browser"
+      ],
+      "notes": "验证自动化阶段卡、日志和结果面板。"
+    },
+    {
+      "id": "tests-automation-browser",
+      "priority": "high",
+      "category": "testing",
+      "title": "自动化流程浏览器测试",
+      "status": "passed",
+      "passes": true,
+      "verification": [
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Browser",
+        "powershell -ExecutionPolicy Bypass -File .\\init.ps1 -Verify"
+      ],
+      "notes": "验证浏览器测试覆盖异步自动化创建与完成流程。"
+    }
+  ]
+}

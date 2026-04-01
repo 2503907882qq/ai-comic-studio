@@ -1,0 +1,235 @@
+[
+  {
+    "id": "ui-landing-workbench",
+    "category": "frontend",
+    "priority": "high",
+    "description": "首页提供 AI 漫剧工作台，允许输入项目标题、题材、调性、画面风格、目标平台和故事设定。",
+    "verificationSteps": [
+      "打开首页",
+      "确认表单字段完整可编辑",
+      "确认存在生成按钮"
+    ],
+    "passes": true
+  },
+  {
+    "id": "ui-architecture-overview",
+    "category": "frontend",
+    "priority": "medium",
+    "description": "首页展示分层架构区块，明确前端、API、数据层和外部模型层。",
+    "verificationSteps": [
+      "打开首页",
+      "检查系统架构区域是否展示 4 个模块",
+      "确认每个模块存在子项"
+    ],
+    "passes": true
+  },
+  {
+    "id": "api-health-route",
+    "category": "backend",
+    "priority": "high",
+    "description": "系统提供健康检查接口，返回 status、providerState 和 timestamp。",
+    "verificationSteps": [
+      "启动开发服务器",
+      "请求 GET /api/health",
+      "确认返回 JSON，包含 status 和 providerState"
+    ],
+    "passes": true
+  },
+  {
+    "id": "api-pipeline-validation",
+    "category": "backend",
+    "priority": "high",
+    "description": "pipeline 接口能够校验输入参数，对缺失字段返回 400。",
+    "verificationSteps": [
+      "请求 POST /api/pipeline 并传入不完整参数",
+      "确认返回 400",
+      "确认错误消息可读"
+    ],
+    "passes": true
+  },
+  {
+    "id": "api-pipeline-success",
+    "category": "backend",
+    "priority": "high",
+    "description": "pipeline 接口对合法请求返回完整漫剧项目 JSON。",
+    "verificationSteps": [
+      "请求 POST /api/pipeline 并传入合法参数",
+      "确认返回 projectTitle、characterDeck、scenes 和 providerState"
+    ],
+    "passes": true
+  },
+  {
+    "id": "service-character-deck",
+    "category": "service",
+    "priority": "medium",
+    "description": "业务层可根据输入生成至少 3 个关键角色卡。",
+    "verificationSteps": [
+      "调用 pipeline 接口",
+      "确认 characterDeck 长度至少为 3"
+    ],
+    "passes": true
+  },
+  {
+    "id": "service-scene-plan",
+    "category": "service",
+    "priority": "high",
+    "description": "业务层根据单集时长生成 4 到 6 个镜头，并为每个镜头产出摘要、旁白、图片提示词和视频提示词。",
+    "verificationSteps": [
+      "调用 pipeline 接口",
+      "确认 scenes 数量在 4 到 6 之间",
+      "确认每个 scene 包含 summary、narration、imagePrompt、videoPrompt"
+    ],
+    "passes": true
+  },
+  {
+    "id": "ui-result-render",
+    "category": "frontend",
+    "priority": "high",
+    "description": "前端在生成成功后展示项目概要、角色卡、镜头卡和 provider 状态。",
+    "verificationSteps": [
+      "在首页点击生成按钮",
+      "确认页面显示项目概要",
+      "确认页面显示角色卡和镜头卡"
+    ],
+    "passes": true
+  },
+  {
+    "id": "config-provider-state",
+    "category": "config",
+    "priority": "medium",
+    "description": "系统根据环境变量自动识别 story、image、video、storage、auth provider 状态。",
+    "verificationSteps": [
+      "检查 /api/health 返回值",
+      "未配置密钥时确认默认状态为 mock 或 local-mock"
+    ],
+    "passes": true
+  },
+  {
+    "id": "docs-env-example",
+    "category": "docs",
+    "priority": "medium",
+    "description": "项目提供 .env.example 说明可配置的 provider 和 Supabase 环境变量。",
+    "verificationSteps": [
+      "打开 .env.example",
+      "确认包含故事、图片、视频和 Supabase 相关变量"
+    ],
+    "passes": true
+  },
+  {
+    "id": "harness-app-spec",
+    "category": "harness",
+    "priority": "high",
+    "description": "项目包含 app-spec.md，定义目标架构、阶段范围和 agent harness 规则。",
+    "verificationSteps": [
+      "打开 app-spec.md",
+      "确认存在产品目标、架构、非目标和 harness 规则"
+    ],
+    "passes": true
+  },
+  {
+    "id": "harness-feature-list",
+    "category": "harness",
+    "priority": "high",
+    "description": "项目包含 feature-list.json，作为后续增量开发的功能状态真相源。",
+    "verificationSteps": [
+      "打开 feature-list.json",
+      "确认每个功能项包含 id、description、verificationSteps 和 passes"
+    ],
+    "passes": true
+  },
+  {
+    "id": "harness-progress-log",
+    "category": "harness",
+    "priority": "medium",
+    "description": "项目包含 agent-progress.md，记录最近完成项、阻塞点和下一步。",
+    "verificationSteps": [
+      "打开 agent-progress.md",
+      "确认包含日期、已完成项、待办和风险说明"
+    ],
+    "passes": true
+  },
+  {
+    "id": "harness-init-script",
+    "category": "harness",
+    "priority": "medium",
+    "description": "项目包含 Windows 初始化脚本，可执行检查和 smoke test。",
+    "verificationSteps": [
+      "运行 ./init.ps1 -Check",
+      "运行 ./init.ps1 -Smoke",
+      "确认脚本无错误退出"
+    ],
+    "passes": true
+  },
+  {
+    "id": "automation-project-store",
+    "category": "automation",
+    "priority": "high",
+    "description": "系统具备本地项目持久化能力，可保存自动化项目输入、阶段状态、日志和最终结果。",
+    "verificationSteps": [
+      "调用 POST /api/projects 创建项目",
+      "轮询 GET /api/projects/:id",
+      "确认项目状态与结果能持续返回"
+    ],
+    "passes": true
+  },
+  {
+    "id": "automation-project-api",
+    "category": "automation",
+    "priority": "high",
+    "description": "系统提供项目创建、项目列表、项目详情和 jobs 状态接口。",
+    "verificationSteps": [
+      "请求 GET /api/projects",
+      "请求 POST /api/projects",
+      "请求 GET /api/projects/:id",
+      "请求 GET /api/projects/:id/jobs"
+    ],
+    "passes": true
+  },
+  {
+    "id": "automation-stage-progress",
+    "category": "automation",
+    "priority": "high",
+    "description": "自动化项目能够经历故事分镜、图片提示词、视频提示词和持久化 4 个阶段，并最终完成。",
+    "verificationSteps": [
+      "创建新项目",
+      "观察阶段状态从 running 逐步变为 completed",
+      "确认最后生成 result"
+    ],
+    "passes": true
+  },
+  {
+    "id": "ui-project-history",
+    "category": "frontend",
+    "priority": "high",
+    "description": "前端展示项目历史列表、进度条、当前阶段和状态标签。",
+    "verificationSteps": [
+      "打开首页",
+      "创建多个项目",
+      "确认左侧历史列表展示项目和进度"
+    ],
+    "passes": true
+  },
+  {
+    "id": "ui-automation-monitor",
+    "category": "frontend",
+    "priority": "high",
+    "description": "前端展示自动化阶段卡、运行日志、结果面板和角色/分镜内容。",
+    "verificationSteps": [
+      "创建项目",
+      "确认页面显示自动化阶段和日志",
+      "确认完成后显示项目概要、角色卡和分镜卡"
+    ],
+    "passes": true
+  },
+  {
+    "id": "tests-automation-browser",
+    "category": "testing",
+    "priority": "high",
+    "description": "系统具备覆盖异步自动化流程的浏览器测试。",
+    "verificationSteps": [
+      "运行 init.ps1 -Browser",
+      "确认 Playwright 完成创建项目、等待自动化完成并断言结果"
+    ],
+    "passes": true
+  }
+]
